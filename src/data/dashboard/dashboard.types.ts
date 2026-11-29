@@ -1,17 +1,8 @@
+export type { ListaPaginada, Paginacao } from '@/data/comum/paginacao.types';
 export interface FiltrosDashboard {
   lojaId?: number;
   de?: string;
   ate?: string;
-}
-export interface Paginacao {
-  page: number;
-  limit: number;
-}
-export interface ListaPaginada<T> {
-  data: T[];
-  total: number;
-  page: number;
-  limit: number;
 }
 export interface ResumoVendas {
   quantidadePedidos: number;
