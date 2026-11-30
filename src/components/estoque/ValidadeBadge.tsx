@@ -7,15 +7,17 @@ function diasAteVencer(validade: string) {
   return Math.round((fim - inicio) / UM_DIA);
 }
 interface ValidadeBadgeProps {
-  validade: string;
+  validade: string | null;
   diasAviso?: number;
 }
 export function ValidadeBadge({ validade, diasAviso = 7 }: ValidadeBadgeProps) {
-  const dias = diasAteVencer(validade);
+  const dias = validade === null ? null : diasAteVencer(validade);
   let texto = 'OK';
   let cores = 'bg-muted text-muted-foreground';
-  if (dias < 0) {
-    texto = 'Vencido';
+  if (dias === null) {
+    texto = 'Sem validade';
+  } else if (dias < 0) {
+        texto = 'Vencido';
     cores = 'bg-destructive/10 text-destructive';
   } else if (dias <= diasAviso) {
     texto = dias === 0 ? 'Vence hoje' : `Vence em ${dias} dia${dias === 1 ? '' : 's'}`;
