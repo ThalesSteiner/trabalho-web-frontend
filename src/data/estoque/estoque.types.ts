@@ -33,3 +33,36 @@ export interface CoberturaEstoque {
   mediaDiaria: number;
   diasCobertura: number | null;
 }
+export interface EntradaEstoque {
+  lojaId: number;
+  itemId: number;
+  lote: string;
+  dataValidade?: string;
+  quantidade: number;
+}
+export interface BaixaEstoque {
+  lojaId: number;
+  itemId: number;
+  quantidade: number;
+}
+export interface ResultadoBaixa {
+  retiradas: {
+    dataReferencia: string;
+    lote: string;
+    quantidade: number;
+  }[];
+  quantidadeRestante: number;
+}
+export interface LoteDescartado {
+  itemId: number;
+  item: string;
+  lote: string;
+  dataValidade: string;
+  quantidade: number;
+  perda: number;
+}
+export interface ResultadoDescarte {
+  lotes: LoteDescartado[];
+  quantidadeTotal: number;
+  perdaTotal: number;
+}
