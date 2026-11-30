@@ -6,7 +6,7 @@ export interface ColunaRanking<T> {
 interface TabelaRankingProps<T> {
   colunas: ColunaRanking<T>[];
   linhas: T[];
-  chave: (linha: T) => number;
+  chave: (linha: T) =>  string | number;
   pagina: number;
   limite: number;
   total: number;
