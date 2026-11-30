@@ -12,6 +12,7 @@ interface FilterBarProps {
   valores: FiltrosDashboard;
   onAplicar: (filtros: FiltrosDashboard) => void;
   desabilitado?: boolean;
+  comPeriodo?: boolean;
 }
 export function FilterBar({ lojas, valores, onAplicar, desabilitado }: FilterBarProps) {
   const [lojaId, setLojaId] = useState(valores.lojaId ? String(valores.lojaId) : '');
