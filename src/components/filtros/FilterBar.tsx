@@ -14,7 +14,7 @@ interface FilterBarProps {
   desabilitado?: boolean;
   comPeriodo?: boolean;
 }
-export function FilterBar({ lojas, valores, onAplicar, desabilitado }: FilterBarProps) {
+export function FilterBar({ lojas, valores, onAplicar, desabilitado, comPeriodo = true }: FilterBarProps) {
   const [lojaId, setLojaId] = useState(valores.lojaId ? String(valores.lojaId) : '');
   const [de, setDe] = useState(valores.de ?? '');
   const [ate, setAte] = useState(valores.ate ?? '');
@@ -55,6 +55,8 @@ export function FilterBar({ lojas, valores, onAplicar, desabilitado }: FilterBar
             ))}
           </select>
         </div>
+                {comPeriodo && (
+          <>
         <div className="flex flex-col gap-2">
           <Label htmlFor="filtro-de">De</Label>
           <Input id="filtro-de" type="date" value={de} onChange={(e) => setDe(e.target.value)} />
@@ -63,6 +65,8 @@ export function FilterBar({ lojas, valores, onAplicar, desabilitado }: FilterBar
           <Label htmlFor="filtro-ate">Até</Label>
           <Input id="filtro-ate" type="date" value={ate} onChange={(e) => setAte(e.target.value)} />
         </div>
+        </>
+)}
         <Button type="submit" disabled={desabilitado}>
           Filtrar
         </Button>
