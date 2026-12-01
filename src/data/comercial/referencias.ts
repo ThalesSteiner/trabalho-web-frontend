@@ -17,4 +17,4 @@ export function opcoesReferencia(lista: Referencia[]) {
 export function numeroFiltro(campos: FormData, nome: string) {
   const valor = String(campos.get(nome) ?? '').trim();
   return valor === '' ? undefined : Number(valor);
-}
+} 
