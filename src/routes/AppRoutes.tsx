@@ -7,6 +7,7 @@ import { LoginPage } from '@/pages/LoginPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { LojasPage } from '@/pages/LojasPage';
 import { ProtectedRoute } from './ProtectedRoute';
+import { EstoquePage } from '@/pages/EstoquePage';
 
 export function AppRoutes() {
   return (
@@ -18,6 +19,7 @@ export function AppRoutes() {
           <Route element={<MainLayout />}>
             <Route index element={<HomePage />} />
             <Route path="dashboard" element={<DashboardPage />} />
+            <Route path="estoque" element={<EstoquePage />} />
             <Route path="estoque/relatorios" element={<RelatoriosEstoquePage />} />
              <Route path="lojas" element={<LojasPage />} />
           </Route>
