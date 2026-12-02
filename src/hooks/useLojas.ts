@@ -53,6 +53,9 @@ export function useLojas() {
   function excluir(id: number) {
     return executar(() => lojaService.excluir(id));
   }
+    function limparErroAcao() {
+    setErroAcao(null);
+  }
   return {
     filtros,
     aplicarFiltros,
@@ -64,5 +67,6 @@ export function useLojas() {
     excluir,
     salvando,
     erroAcao,
+    limparErroAcao,
   };
 }
