@@ -41,5 +41,9 @@ export function useOperacoesEstoque(aoConcluir: () => void) {
       return `${resultado.quantidadeTotal} unidade(s) descartada(s), perda de ${formatarMoeda(resultado.perdaTotal)}.`;
     });
   }
-  return { registrarEntrada, registrarBaixa, descartarVencidos, salvando, erro, sucesso };
+  function limparMensagens() {
+    setErro(null);
+    setSucesso(null);
+  }
+  return { registrarEntrada, registrarBaixa, descartarVencidos, salvando, erro, sucesso, limparMensagens };
 }
