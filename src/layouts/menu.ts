@@ -1,1 +1,15 @@
-export const itensMenu = [{ rota: '/', rotulo: 'Início' },{ rota: '/dashboard', rotulo: 'Dashboard' }, { rota: '/estoque/relatorios', rotulo: 'Relatórios de estoque' }, { rota: '/lojas', rotulo: 'Lojas' }, { rota: '/estoque', rotulo: 'Estoque' }];
+import type { Perfil } from '@/data/auth/auth.types';
+
+export interface ItemMenu {
+  rota: string;
+  rotulo: string;
+  perfis: Perfil[];
+}
+
+export const itensMenu: ItemMenu[] = [
+  { rota: '/', rotulo: 'Início', perfis: ['ADMIN', 'FUNCIONARIO', 'CLIENTE'] },
+  { rota: '/dashboard', rotulo: 'Dashboard', perfis: ['ADMIN'] },
+  { rota: '/estoque/relatorios', rotulo: 'Relatórios de estoque', perfis: ['ADMIN', 'FUNCIONARIO'] },
+  { rota: '/lojas', rotulo: 'Lojas', perfis: ['ADMIN', 'FUNCIONARIO'] },
+  { rota: '/estoque', rotulo: 'Estoque', perfis: ['ADMIN', 'FUNCIONARIO'] },
+];

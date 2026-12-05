@@ -1,3 +1,5 @@
+export type Perfil = 'ADMIN' | 'FUNCIONARIO' | 'CLIENTE';
+
 export interface LoginRequest {
   email: string;
   senha: string;
