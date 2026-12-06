@@ -10,6 +10,10 @@ export interface LinhaPagamento {
   motivo: string;
 }
 
+export function formatarValor(valor: number) {
+  return 'R$ ' + Number(valor).toFixed(2).replace('.', ',');
+}
+
 export function paraLinhaPagamento(
   pagamento: Pagamento,
   lojas: { id: number; nome: string }[],
@@ -22,7 +26,7 @@ export function paraLinhaPagamento(
     data: new Date(pagamento.criadoEm).toLocaleString('pt-BR'),
     loja: loja ? loja.nome : 'Loja ' + pagamento.lojaId,
     forma: forma ? forma.nome : '-',
-    valor: 'R$ ' + Number(pagamento.valor).toFixed(2).replace('.', ','),
+    valor: formatarValor(pagamento.valor),
     status: pagamento.status,
     motivo: pagamento.motivo ?? '',
   };
