@@ -1,12 +1,11 @@
+import type { ListaPaginada } from '@/data/comum/paginacao.types';
+
 export interface Item {
   id: number;
   nome: string;
   categoria: string | null;
 }
-export interface ListaItens {
-  data: Item[];
-  total: number;
-}
+export type ListaItens = ListaPaginada<Item>;
 
 export interface SalvarItem {
   nome: string;
