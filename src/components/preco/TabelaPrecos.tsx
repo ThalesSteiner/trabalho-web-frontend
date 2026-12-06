@@ -14,11 +14,12 @@ interface Props {
   historico?: boolean;
   onBuscar: (campos: FormData) => void;
   onLimpar: () => void;
+  onDetalhes?: (id: number) => void;
   onEditar?: (preco: Preco) => void;
   onExcluir?: (preco: Preco) => void;
 }
 
-export function TabelaPrecos({ tabela, itens, lojas, historico, onBuscar, onLimpar, onEditar, onExcluir }: Props) {
+export function TabelaPrecos({ tabela, itens, lojas, historico, onBuscar, onLimpar, onDetalhes, onEditar, onExcluir }: Props) {
   const filtros = <>
     {!historico && <FiltroId nome="itemId" rotulo="Item (ID)" opcoes={itens} />}
     <FiltroId nome="lojaId" rotulo="Loja (ID)" opcoes={[lojaGeral, ...lojas.filter((l) => l.id > 0)]} aceitaGeral />
@@ -38,6 +39,7 @@ export function TabelaPrecos({ tabela, itens, lojas, historico, onBuscar, onLimp
         { titulo: 'Fim', valor: (p) => exibirVigencia(p.fimVigencia) },
         ...(historico ? [] : [{ titulo: 'Ações', valor: (p: Preco) => (
           <div className="flex flex-wrap items-center gap-2">
+            {onDetalhes && <Button variant="outline" size="sm" onClick={() => onDetalhes(p.id)}>Ver detalhes</Button>}
             <Link className="underline" to={'/precos/item/' + p.itemId + '/historico'}>Histórico</Link>
             {onEditar && <Button variant="outline" size="sm" onClick={() => onEditar(p)}>Editar</Button>}
             {onExcluir && <Button variant="outline" size="sm" onClick={() => onExcluir(p)}>Excluir</Button>}

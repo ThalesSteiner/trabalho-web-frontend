@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import { ConsultasCusto, type ConsultaCusto } from './ConsultasCusto';
 import { Button } from '@/components/ui/button';
 import { AcoesLinha } from '@/components/comum/AcoesLinha';
 import { ConfirmDialog } from '@/components/comum/ConfirmDialog';
@@ -8,6 +10,7 @@ import { FilterBar } from '@/components/filtros/FilterBar';
 import { useCustos } from '@/hooks/useCustos';
 
 export function CustosPage() {
+  const [consulta, setConsulta] = useState<ConsultaCusto | null>(null);
   const { lista, grupos, resumo, opcoes, cadastro, filtros, lojas, categorias, filtrarPeriodo, filtrarCategoria } = useCustos();
   const { acao, ocupado, erro } = cadastro;
   const bloqueado = ocupado || acao !== null;
@@ -17,7 +20,11 @@ export function CustosPage() {
     <div className="space-y-5">
       <header className="flex flex-wrap items-center justify-between gap-2">
         <h1 className="text-2xl font-semibold">Custos</h1>
-        <Button onClick={cadastro.novo} disabled={bloqueado || !podeCadastrar}>Nova despesa</Button>
+        <div className="flex flex-wrap gap-2">
+          <Button variant="outline" disabled={bloqueado} onClick={() => setConsulta({ tipo: 'comparacao' })}>Comparar períodos</Button>
+          <Button variant="outline" disabled={bloqueado} onClick={() => setConsulta({ tipo: 'relatorio' })}>Relatório por categoria</Button>
+          <Button onClick={cadastro.novo} disabled={bloqueado || !podeCadastrar}>Nova despesa</Button>
+        </div>
       </header>
       {opcoes.carregando && <p role="status" className="text-sm">Carregando lojas e categorias...</p>}
       {opcoes.erro && <div role="alert" className="flex items-center gap-2 text-sm text-destructive">
@@ -47,10 +54,15 @@ export function CustosPage() {
           { titulo: 'Data', valor: (c) => c.data }, { titulo: 'Loja', valor: (c) => c.loja },
           { titulo: 'Categoria', valor: (c) => c.categoria }, { titulo: 'Descrição', valor: (c) => c.descricao },
           { titulo: 'Valor', valor: (c) => c.valor },
-          { titulo: 'Ações', valor: (c) => <AcoesLinha desabilitado={bloqueado || !podeCadastrar}
-            onEditar={() => cadastro.editar(c.id)} onExcluir={() => cadastro.pedirExclusao(c.id, 'despesa #' + c.id + ' de ' + c.valor)} /> },
+          { titulo: 'Ações', valor: (c) => <div className="flex flex-wrap gap-2">
+            <Button size="sm" variant="outline" disabled={bloqueado} onClick={() => setConsulta({ tipo: 'despesa', id: c.id })}>Ver detalhes</Button>
+            <AcoesLinha desabilitado={bloqueado || !podeCadastrar} onEditar={() => cadastro.editar(c.id)}
+              onExcluir={() => cadastro.pedirExclusao(c.id, 'despesa #' + c.id + ' de ' + c.valor)} />
+          </div> },
         ]} />
       <ResumoCard resumo={resumo.dados} carregando={resumo.carregando} erro={resumo.erro} onRecarregar={resumo.recarregar} grupos={grupos} />
+      {consulta && <ConsultasCusto consulta={consulta} lojas={lojas} categorias={categorias} filtros={filtros}
+        onVerCategoria={(id) => setConsulta({ tipo: 'categoria', id })} onFechar={() => setConsulta(null)} />}
       {acao?.tipo === 'excluir' && (
         <ConfirmDialog titulo="Excluir despesa" mensagem={'Deseja excluir a ' + acao.nome + '?'}
           erro={erro} enviando={ocupado} onConfirmar={cadastro.excluir} onCancelar={cadastro.cancelar} />

@@ -19,3 +19,9 @@ export interface PaginaFornecedores {
   limite: number;
   totalPaginas: number;
 }
+
+export interface SalvarFornecedor {
+  razaoSocial: string;
+  cnpj: string;
+  categorias: string[];
+}
