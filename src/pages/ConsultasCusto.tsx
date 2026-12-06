@@ -1,4 +1,5 @@
-import { useEffect, useId, useRef, type ReactNode } from 'react';
+import { Dialog } from '@base-ui/react/dialog';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { DetalheCategoriaCusto } from '@/components/categoria-custo/DetalheCategoriaCusto';
 import { ComparacaoMensal } from '@/components/custo/ComparacaoMensal';
 import { DetalheDespesa } from '@/components/custo/DetalheDespesa';
@@ -65,27 +66,25 @@ interface Props {
 }
 
 export function ConsultasCusto({ consulta, lojas = [], categorias = [], filtros = {}, onVerCategoria, onFechar }: Props) {
-  const dialogo = useRef<HTMLDialogElement>(null);
   const titulo = useRef<HTMLHeadingElement>(null);
-  const tituloId = useId();
-  useEffect(() => {
-    const elemento = dialogo.current;
-    elemento?.showModal();
-    return () => elemento?.close();
-  }, []);
   useEffect(() => { titulo.current?.focus(); }, [consulta.tipo]);
 
   return (
-    <dialog ref={dialogo} aria-labelledby={tituloId} onCancel={(e) => { e.preventDefault(); onFechar(); }}
-      className="m-auto max-h-[85vh] w-[min(94vw,46rem)] space-y-4 overflow-auto rounded-xl border bg-background p-5 text-foreground shadow-lg backdrop:bg-black/40">
-      <header className="flex items-center justify-between gap-3">
-        <h2 id={tituloId} ref={titulo} tabIndex={-1} className="text-lg font-semibold">{titulos[consulta.tipo]}</h2>
-        <Button variant="outline" onClick={onFechar}>Fechar</Button>
-      </header>
-      {consulta.tipo === 'despesa' && <ConsultaDespesa id={consulta.id} lojas={lojas} categorias={categorias} onVerCategoria={onVerCategoria} />}
-      {consulta.tipo === 'categoria' && <ConsultaCategoria id={consulta.id} />}
-      {consulta.tipo === 'comparacao' && <Comparar lojas={lojas} lojaId={filtros.lojaId} />}
-      {consulta.tipo === 'relatorio' && <Relatorio lojas={lojas} iniciais={filtros} />}
-    </dialog>
+    <Dialog.Root open disablePointerDismissal onOpenChange={(aberto) => { if (!aberto) onFechar(); }}>
+      <Dialog.Portal>
+        <Dialog.Backdrop className="fixed inset-0 z-40 bg-black/40" />
+        <Dialog.Popup initialFocus={titulo}
+          className="fixed top-1/2 left-1/2 z-50 max-h-[85vh] w-[min(94vw,46rem)] -translate-x-1/2 -translate-y-1/2 space-y-4 overflow-auto rounded-xl border bg-background p-5 text-foreground shadow-lg">
+          <header className="flex items-center justify-between gap-3">
+            <Dialog.Title ref={titulo} tabIndex={-1} className="text-lg font-semibold">{titulos[consulta.tipo]}</Dialog.Title>
+            <Button variant="outline" onClick={onFechar}>Fechar</Button>
+          </header>
+          {consulta.tipo === 'despesa' && <ConsultaDespesa id={consulta.id} lojas={lojas} categorias={categorias} onVerCategoria={onVerCategoria} />}
+          {consulta.tipo === 'categoria' && <ConsultaCategoria id={consulta.id} />}
+          {consulta.tipo === 'comparacao' && <Comparar lojas={lojas} lojaId={filtros.lojaId} />}
+          {consulta.tipo === 'relatorio' && <Relatorio lojas={lojas} iniciais={filtros} />}
+        </Dialog.Popup>
+      </Dialog.Portal>
+    </Dialog.Root>
   );
 }
