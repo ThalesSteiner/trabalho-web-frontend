@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/comum/ConfirmDialog';
-import { NavegacaoPagina } from '@/components/comum/NavegacaoPagina';
+import { NavegacaoPagina } from '@/components/comum/navegacaopagina';
 import { FormFornecedor } from '@/components/fornecedor/FormFornecedor';
 import { FornecedorDetalhe } from '@/components/fornecedor/FornecedorDetalhe';
 import { FornecedorFiltros } from '@/components/fornecedor/FornecedorFiltros';
