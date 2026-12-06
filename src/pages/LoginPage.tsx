@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { Navigate, useNavigate } from 'react-router';
+import { Link, Navigate, useNavigate } from 'react-router';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -53,6 +53,9 @@ export function LoginPage() {
             <Button type="submit" disabled={enviando}>
               {enviando ? 'Entrando...' : 'Entrar'}
             </Button>
+            <p className="text-center text-sm">
+              Não tem conta? <Link to="/cadastro" className="underline">Criar conta</Link>
+            </p>
           </form>
         </CardContent>
       </Card>

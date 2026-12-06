@@ -5,6 +5,13 @@ export interface LoginRequest {
   senha: string;
 }
 
+export interface RegistrarRequest {
+  nome: string;
+  cpf?: string;
+  email: string;
+  senha: string;
+}
+
 export interface LoginResponse {
   token: string;
 }

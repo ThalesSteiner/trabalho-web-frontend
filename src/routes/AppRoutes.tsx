@@ -4,6 +4,7 @@ import { DashboardPage } from '@/pages/DashboardPage';
 import { RelatoriosEstoquePage } from '@/pages/RelatoriosEstoquePage';
 import { HomePage } from '@/pages/HomePage';
 import { LoginPage } from '@/pages/LoginPage';
+import { CadastroPage } from '@/pages/CadastroPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { LojasPage } from '@/pages/LojasPage';
 import { ProtectedRoute } from './ProtectedRoute';
@@ -25,6 +26,7 @@ export function AppRoutes() {
     <BrowserRouter>
       <Routes>
         <Route path="/login" element={<LoginPage />} />
+        <Route path="/cadastro" element={<CadastroPage />} />
 
         <Route element={<ProtectedRoute />}>
           <Route element={<MainLayout />}>
