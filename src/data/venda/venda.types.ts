@@ -10,6 +10,10 @@ export interface Venda {
   notaNumero: string | null;
 }
 
+export interface VendaDetalhe extends Venda {
+  pedidoId: string;
+}
+
 export interface FiltrosVenda {
   lojaId?: number;
   de?: string;
