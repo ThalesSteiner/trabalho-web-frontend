@@ -8,6 +8,7 @@ import { NotFoundPage } from '@/pages/NotFoundPage';
 import { LojasPage } from '@/pages/LojasPage';
 import { ProtectedRoute } from './ProtectedRoute';
 import { EstoquePage } from '@/pages/EstoquePage';
+import { ItensPage } from '@/pages/ItensPage';
 
 export function AppRoutes() {
   return (
@@ -22,6 +23,7 @@ export function AppRoutes() {
             <Route path="estoque" element={<EstoquePage />} />
             <Route path="estoque/relatorios" element={<RelatoriosEstoquePage />} />
              <Route path="lojas" element={<LojasPage />} />
+            <Route path="itens" element={<ItensPage />} />
           </Route>
         </Route>
 
