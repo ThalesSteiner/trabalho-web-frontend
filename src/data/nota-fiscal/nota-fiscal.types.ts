@@ -20,6 +20,12 @@ export interface NotaDetalhe extends NotaFiscal {
   itens: ItemNota[];
 }
 
+export interface EditarNota {
+  numero?: string;
+  chaveAcesso?: string;
+  cancelada?: boolean;
+}
+
 export interface FiltrosNota {
   numero?: string;
   lojaId?: number;

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { paraLinhaNota } from '@/data/nota-fiscal/nota-fiscal.mapper';
-import type { FiltrosNota, NotaDetalhe } from '@/data/nota-fiscal/nota-fiscal.types';
+import type { EditarNota, FiltrosNota, NotaDetalhe } from '@/data/nota-fiscal/nota-fiscal.types';
 import { mensagemDeErro } from '@/lib/api/erro';
 import { notaFiscalService } from '@/services/nota-fiscal/nota-fiscal.service';
 import { useListaPaginada } from './useListaPaginada';
@@ -10,9 +10,14 @@ export function useNotasFiscais() {
   const [filtros, setFiltros] = useState<FiltrosNota>({});
   const lista = useListaPaginada(notaFiscalService.listar, filtros);
   const lojas = useOpcoesLojas();
+
   const [detalhe, setDetalhe] = useState<NotaDetalhe | null>(null);
-  const [buscando, setBuscando] = useState(false);
-  const [erroBusca, setErroBusca] = useState<string | null>(null);
+  const [editando, setEditando] = useState<NotaDetalhe | null>(null);
+  const [excluir, setExcluir] = useState<{ uuid: string; numero: string } | null>(null);
+
+  const [enviando, setEnviando] = useState(false);
+  const [erro, setErro] = useState<string | null>(null);
+  const [aviso, setAviso] = useState('');
 
   function filtrar(campos?: FormData) {
     const numero = String(campos?.get('numero') ?? '').trim();
@@ -23,30 +28,74 @@ export function useNotasFiscais() {
     lista.onMudarPagina(1);
   }
 
-  async function buscarPorChave(chave: string) {
+  function fecharTudo() {
     setDetalhe(null);
-    setErroBusca(null);
-    if (!chave.trim()) return;
-    setBuscando(true);
+    setEditando(null);
+    setExcluir(null);
+    setErro(null);
+  }
+
+  async function executar(operacao: () => Promise<void>) {
+    setEnviando(true);
+    setErro(null);
+    setAviso('');
     try {
-      const nota = await notaFiscalService.buscarPorChave(chave.trim());
-      if (nota) setDetalhe(nota);
-      else setErroBusca('Nota não encontrada.');
+      await operacao();
     } catch (falha) {
-      setErroBusca(mensagemDeErro(falha));
+      setErro(mensagemDeErro(falha));
     } finally {
-      setBuscando(false);
+      setEnviando(false);
     }
   }
 
-  function fecharDetalhe() {
-    setDetalhe(null);
-    setErroBusca(null);
+  function concluir(mensagem: string) {
+    fecharTudo();
+    setAviso(mensagem);
+    lista.onTentarNovamente();
+  }
+
+  function buscarPorChave(chave: string) {
+    fecharTudo();
+    if (!chave.trim()) return;
+    return executar(async () => setDetalhe(await notaFiscalService.buscarPorChave(chave.trim())));
+  }
+
+  function ver(uuid: string) {
+    fecharTudo();
+    return executar(async () => setDetalhe(await notaFiscalService.buscarPorUuid(uuid)));
+  }
+
+  function abrirEdicao(uuid: string) {
+    fecharTudo();
+    return executar(async () => setEditando(await notaFiscalService.buscarPorUuid(uuid)));
+  }
+
+  function salvar(dados: EditarNota) {
+    if (!editando) return;
+    return executar(async () => {
+      await notaFiscalService.atualizar(editando.uuid, dados);
+      concluir('Nota fiscal alterada.');
+    });
+  }
+
+  function pedirExclusao(uuid: string, numero: string) {
+    fecharTudo();
+    setAviso('');
+    setExcluir({ uuid, numero });
+  }
+
+  function confirmarExclusao() {
+    if (!excluir) return;
+    return executar(async () => {
+      await notaFiscalService.excluir(excluir.uuid);
+      concluir('Nota fiscal excluída.');
+    });
   }
 
   return {
     lista: { ...lista, linhas: lista.linhas.map(paraLinhaNota) },
     lojas, filtrar,
-    busca: { detalhe, buscando, erroBusca, buscarPorChave, fecharDetalhe },
+    detalhe, editando, excluir, enviando, erro, aviso,
+    buscarPorChave, ver, abrirEdicao, salvar, pedirExclusao, confirmarExclusao, fechar: fecharTudo,
   };
 }
