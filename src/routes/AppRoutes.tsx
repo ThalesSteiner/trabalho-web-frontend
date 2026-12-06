@@ -10,6 +10,7 @@ import { ProtectedRoute } from './ProtectedRoute';
 import { EstoquePage } from '@/pages/EstoquePage';
 import { ItensPage } from '@/pages/ItensPage';
 import { UsuariosPage } from '@/pages/UsuariosPage';
+import { CatalogoPage } from '@/pages/CatalogoPage';
 import { PrecosPage } from '@/pages/PrecosPage';
 import { HistoricoPrecosPage } from '@/pages/HistoricoPrecosPage';
 import { PromocoesPage } from '@/pages/PromocoesPage';
@@ -29,6 +30,7 @@ export function AppRoutes() {
             <Route path="estoque" element={<EstoquePage />} />
             <Route path="estoque/relatorios" element={<RelatoriosEstoquePage />} />
             <Route path="lojas" element={<LojasPage />} />
+            <Route path="catalogo" element={<CatalogoPage />} />
             <Route element={<ProtectedRoute perfis={['ADMIN', 'FUNCIONARIO']} />}>
               <Route path="precos" element={<PrecosPage />} />
               <Route path="precos/item/:itemId/historico" element={<HistoricoPrecosPage />} />

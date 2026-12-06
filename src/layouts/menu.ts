@@ -8,6 +8,7 @@ export interface ItemMenu {
 
 export const itensMenu: ItemMenu[] = [
   { rota: '/', rotulo: 'Início', perfis: ['ADMIN', 'FUNCIONARIO', 'CLIENTE'] },
+  { rota: '/catalogo', rotulo: 'Catálogo', perfis: ['ADMIN', 'FUNCIONARIO', 'CLIENTE'] },
   { rota: '/dashboard', rotulo: 'Dashboard', perfis: ['ADMIN'] },
   { rota: '/estoque/relatorios', rotulo: 'Relatórios de estoque', perfis: ['ADMIN', 'FUNCIONARIO'] },
   { rota: '/lojas', rotulo: 'Lojas', perfis: ['ADMIN', 'FUNCIONARIO'] },
