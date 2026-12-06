@@ -13,8 +13,9 @@ interface FilterBarProps {
   onAplicar: (filtros: FiltrosDashboard) => void;
   desabilitado?: boolean;
   comPeriodo?: boolean;
+  prefixoId?: string;
 }
-export function FilterBar({ lojas, valores, onAplicar, desabilitado, comPeriodo = true }: FilterBarProps) {
+export function FilterBar({ lojas, valores, onAplicar, desabilitado, comPeriodo = true, prefixoId = 'filtro' }: FilterBarProps) {
   const [lojaId, setLojaId] = useState(valores.lojaId ? String(valores.lojaId) : '');
   const [de, setDe] = useState(valores.de ?? '');
   const [ate, setAte] = useState(valores.ate ?? '');
@@ -40,9 +41,9 @@ export function FilterBar({ lojas, valores, onAplicar, desabilitado, comPeriodo 
     <form onSubmit={aplicar} noValidate className="flex flex-col gap-2">
       <div className="flex flex-wrap items-end gap-3">
         <div className="flex flex-col gap-2">
-          <Label htmlFor="filtro-loja">Loja</Label>
+          <Label htmlFor={prefixoId + '-loja'}>Loja</Label>
           <select
-            id="filtro-loja"
+            id={prefixoId + '-loja'}
             value={lojaId}
             onChange={(e) => setLojaId(e.target.value)}
             className="h-8 min-w-48 rounded-lg border border-input bg-transparent px-2.5 text-sm"
@@ -58,12 +59,12 @@ export function FilterBar({ lojas, valores, onAplicar, desabilitado, comPeriodo 
                 {comPeriodo && (
           <>
         <div className="flex flex-col gap-2">
-          <Label htmlFor="filtro-de">De</Label>
-          <Input id="filtro-de" type="date" value={de} onChange={(e) => setDe(e.target.value)} />
+          <Label htmlFor={prefixoId + '-de'}>De</Label>
+          <Input id={prefixoId + '-de'} type="date" value={de} onChange={(e) => setDe(e.target.value)} />
         </div>
         <div className="flex flex-col gap-2">
-          <Label htmlFor="filtro-ate">Até</Label>
-          <Input id="filtro-ate" type="date" value={ate} onChange={(e) => setAte(e.target.value)} />
+          <Label htmlFor={prefixoId + '-ate'}>Até</Label>
+          <Input id={prefixoId + '-ate'} type="date" value={ate} onChange={(e) => setAte(e.target.value)} />
         </div>
         </>
 )}
