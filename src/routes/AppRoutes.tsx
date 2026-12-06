@@ -11,6 +11,8 @@ import { EstoquePage } from '@/pages/EstoquePage';
 import { PrecosPage } from '@/pages/PrecosPage';
 import { HistoricoPrecosPage } from '@/pages/HistoricoPrecosPage';
 import { PromocoesPage } from '@/pages/PromocoesPage';
+import { CustosPage } from '@/pages/CustosPage';
+import { CategoriasCustoPage } from '@/pages/CategoriasCustoPage';
 
 export function AppRoutes() {
   return (
@@ -31,6 +33,8 @@ export function AppRoutes() {
             </Route>
             <Route element={<ProtectedRoute perfis={['ADMIN']} />}>
               <Route path="promocoes" element={<PromocoesPage />} />
+              <Route path="custos" element={<CustosPage />} />
+              <Route path="categorias-custo" element={<CategoriasCustoPage />} />
             </Route>
           </Route>
         </Route>
