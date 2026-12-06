@@ -9,6 +9,11 @@ import { LojasPage } from '@/pages/LojasPage';
 import { ProtectedRoute } from './ProtectedRoute';
 import { EstoquePage } from '@/pages/EstoquePage';
 import { ItensPage } from '@/pages/ItensPage';
+import { PrecosPage } from '@/pages/PrecosPage';
+import { HistoricoPrecosPage } from '@/pages/HistoricoPrecosPage';
+import { PromocoesPage } from '@/pages/PromocoesPage';
+import { CustosPage } from '@/pages/CustosPage';
+import { CategoriasCustoPage } from '@/pages/CategoriasCustoPage';
 
 export function AppRoutes() {
   return (
@@ -22,8 +27,17 @@ export function AppRoutes() {
             <Route path="dashboard" element={<DashboardPage />} />
             <Route path="estoque" element={<EstoquePage />} />
             <Route path="estoque/relatorios" element={<RelatoriosEstoquePage />} />
-             <Route path="lojas" element={<LojasPage />} />
-            <Route path="itens" element={<ItensPage />} />
+            <Route path="lojas" element={<LojasPage />} />
+            <Route element={<ProtectedRoute perfis={['ADMIN', 'FUNCIONARIO']} />}>
+              <Route path="precos" element={<PrecosPage />} />
+              <Route path="precos/item/:itemId/historico" element={<HistoricoPrecosPage />} />
+            </Route>
+            <Route element={<ProtectedRoute perfis={['ADMIN']} />}>
+              <Route path="itens" element={<ItensPage />} />
+              <Route path="promocoes" element={<PromocoesPage />} />
+              <Route path="custos" element={<CustosPage />} />
+              <Route path="categorias-custo" element={<CategoriasCustoPage />} />
+            </Route>
           </Route>
         </Route>
 
