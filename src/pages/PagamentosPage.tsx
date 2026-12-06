@@ -1,6 +1,7 @@
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/comum/ConfirmDialog';
 import { DataTable } from '@/components/comum/DataTable';
+import { SeletorData } from '@/components/comum/SeletorData';
 import { StatusBadge } from '@/components/comum/StatusBadge';
 import { useAuth } from '@/hooks/useAuth';
 import { usePagamentos } from '@/hooks/usePagamentos';
@@ -31,6 +32,8 @@ export function PagamentosPage() {
               {lojas.map((l) => <option key={l.id} value={l.id}>{l.nome}</option>)}
             </select>
           </label>
+          <div className="grid gap-1 text-sm">De <SeletorData nome="de" /></div>
+          <div className="grid gap-1 text-sm">Até <SeletorData nome="ate" /></div>
         </> }}
         colunas={[
           { titulo: 'Data', valor: (p) => p.data },

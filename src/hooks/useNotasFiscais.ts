@@ -17,7 +17,9 @@ export function useNotasFiscais() {
   function filtrar(campos?: FormData) {
     const numero = String(campos?.get('numero') ?? '').trim();
     const lojaId = Number(campos?.get('lojaId') ?? 0);
-    setFiltros({ numero: numero || undefined, lojaId: lojaId || undefined });
+    const de = String(campos?.get('de') ?? '');
+    const ate = String(campos?.get('ate') ?? '');
+    setFiltros({ numero: numero || undefined, lojaId: lojaId || undefined, de: de || undefined, ate: ate || undefined });
     lista.onMudarPagina(1);
   }
 

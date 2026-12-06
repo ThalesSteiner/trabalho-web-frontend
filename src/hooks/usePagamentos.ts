@@ -27,9 +27,13 @@ export function usePagamentos() {
   function filtrar(campos?: FormData) {
     const status = String(campos?.get('status') ?? '');
     const lojaId = Number(campos?.get('lojaId') ?? 0);
+    const de = String(campos?.get('de') ?? '');
+    const ate = String(campos?.get('ate') ?? '');
     setFiltros({
       status: status ? (status as StatusPagamento) : undefined,
       lojaId: lojaId || undefined,
+      de: de || undefined,
+      ate: ate || undefined,
     });
     lista.onMudarPagina(1);
   }

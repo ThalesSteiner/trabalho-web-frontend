@@ -19,4 +19,6 @@ export interface FormaPagamento {
 export interface FiltrosPagamento {
   status?: StatusPagamento;
   lojaId?: number;
+  de?: string;
+  ate?: string;
 }

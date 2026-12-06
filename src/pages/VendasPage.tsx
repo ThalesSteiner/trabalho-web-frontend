@@ -1,4 +1,4 @@
-import { Input } from '@/components/ui/input';
+import { SeletorData } from '@/components/comum/SeletorData';
 import { DataTable } from '@/components/comum/DataTable';
 import { useVendas } from '@/hooks/useVendas';
 
@@ -16,8 +16,8 @@ export function VendasPage() {
               {lojas.map((l) => <option key={l.id} value={l.id}>{l.nome}</option>)}
             </select>
           </label>
-          <label className="grid gap-1 text-sm">De <Input name="de" type="date" /></label>
-          <label className="grid gap-1 text-sm">Até <Input name="ate" type="date" /></label>
+          <div className="grid gap-1 text-sm">De <SeletorData nome="de" /></div>
+          <div className="grid gap-1 text-sm">Até <SeletorData nome="ate" /></div>
         </> }}
         colunas={[
           { titulo: 'Data', valor: (v) => v.data },

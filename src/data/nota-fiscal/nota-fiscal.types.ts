@@ -23,4 +23,6 @@ export interface NotaDetalhe extends NotaFiscal {
 export interface FiltrosNota {
   numero?: string;
   lojaId?: number;
+  de?: string;
+  ate?: string;
 }

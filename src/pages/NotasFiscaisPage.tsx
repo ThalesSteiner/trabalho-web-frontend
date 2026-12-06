@@ -2,6 +2,7 @@ import type { FormEvent } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { DataTable } from '@/components/comum/DataTable';
+import { SeletorData } from '@/components/comum/SeletorData';
 import { StatusBadge } from '@/components/comum/StatusBadge';
 import { NotaDetalheCard } from '@/components/nota-fiscal/NotaDetalheCard';
 import { useNotasFiscais } from '@/hooks/useNotasFiscais';
@@ -35,6 +36,8 @@ export function NotasFiscaisPage() {
               {lojas.map((l) => <option key={l.id} value={l.id}>{l.nome}</option>)}
             </select>
           </label>
+          <div className="grid gap-1 text-sm">De <SeletorData nome="de" /></div>
+          <div className="grid gap-1 text-sm">Até <SeletorData nome="ate" /></div>
         </> }}
         colunas={[
           { titulo: 'Número', valor: (n) => n.numero },

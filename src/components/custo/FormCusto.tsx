@@ -1,5 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { SeletorData } from '@/components/comum/SeletorData';
 import { paraSalvarCusto } from '@/data/custo/custo.mapper';
 import type { Custo, OpcaoCusto, SalvarCusto } from '@/data/custo/custo.types';
 
@@ -21,9 +22,9 @@ export function FormCusto({ inicial, lojas, categorias, enviando, erro, onSalvar
       onSubmit={(e) => { e.preventDefault(); onSalvar(paraSalvarCusto(new FormData(e.currentTarget))); }}>
       <h2 className="font-semibold">{inicial ? 'Editar despesa' : 'Nova despesa'}</h2>
       <div className="grid gap-3 text-sm sm:grid-cols-2">
-        <label className="grid gap-1">Data da despesa
-          <Input name="dataCusto" type="date" required min="0001-01-01" max="9999-12-31" defaultValue={inicial?.dataCusto.slice(0, 10)} />
-        </label>
+        <div className="grid gap-1">Data da despesa
+          <SeletorData nome="dataCusto" obrigatorio valorInicial={inicial?.dataCusto} />
+        </div>
         <label className="grid gap-1">Valor (R$)
           <Input name="valor" type="number" required min="0.01" max="9999999999.99" step="0.01" defaultValue={inicial?.valor} />
         </label>

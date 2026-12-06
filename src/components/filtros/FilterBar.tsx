@@ -1,6 +1,6 @@
 import { useState, type SubmitEvent } from 'react';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
+import { SeletorData } from '@/components/comum/SeletorData';
 import { Label } from '@/components/ui/label';
 import type { FiltrosDashboard } from '@/data/dashboard/dashboard.types';
 export interface OpcaoLoja {
@@ -60,11 +60,11 @@ export function FilterBar({ lojas, valores, onAplicar, desabilitado, comPeriodo 
           <>
         <div className="flex flex-col gap-2">
           <Label htmlFor={prefixoId + '-de'}>De</Label>
-          <Input id={prefixoId + '-de'} type="date" value={de} onChange={(e) => setDe(e.target.value)} />
+          <SeletorData id={prefixoId + '-de'} valor={de} onMudar={setDe} />
         </div>
         <div className="flex flex-col gap-2">
           <Label htmlFor={prefixoId + '-ate'}>Até</Label>
-          <Input id={prefixoId + '-ate'} type="date" value={ate} onChange={(e) => setAte(e.target.value)} />
+          <SeletorData id={prefixoId + '-ate'} valor={ate} onMudar={setAte} />
         </div>
         </>
 )}
