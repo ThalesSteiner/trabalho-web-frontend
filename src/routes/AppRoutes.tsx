@@ -9,6 +9,7 @@ import { LojasPage } from '@/pages/LojasPage';
 import { ProtectedRoute } from './ProtectedRoute';
 import { EstoquePage } from '@/pages/EstoquePage';
 import { ItensPage } from '@/pages/ItensPage';
+import { UsuariosPage } from '@/pages/UsuariosPage';
 import { PrecosPage } from '@/pages/PrecosPage';
 import { HistoricoPrecosPage } from '@/pages/HistoricoPrecosPage';
 import { PromocoesPage } from '@/pages/PromocoesPage';
@@ -34,6 +35,7 @@ export function AppRoutes() {
             </Route>
             <Route element={<ProtectedRoute perfis={['ADMIN']} />}>
               <Route path="itens" element={<ItensPage />} />
+              <Route path="usuarios" element={<UsuariosPage />} />
               <Route path="promocoes" element={<PromocoesPage />} />
               <Route path="custos" element={<CustosPage />} />
               <Route path="categorias-custo" element={<CategoriasCustoPage />} />
