@@ -64,3 +64,5 @@ export function useFornecedores(){
     setErroAcao(null);
   }
 }
+
+ return { aplicarFiltros, fornecedores, mudarPagina, carregando, erro, salvar, excluir, salvando, erroAcao, limparErroAcao };
