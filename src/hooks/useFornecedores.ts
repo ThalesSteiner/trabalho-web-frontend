@@ -32,7 +32,6 @@ export function useFornecedores(){
     setPagina(novaPagina);
   }
 
-  return { aplicarFiltros, fornecedores, mudarPagina, carregando, erro };
   async function executar(acao: () => Promise<unknown>, aoSucesso?: () => void){
     setSalvando(true);
     setErroAcao(null);
