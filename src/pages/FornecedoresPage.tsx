@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/comum/ConfirmDialog';
 import { NavegacaoPagina } from '@/components/comum/navegacaopagina';
-import { FormFornecedor } from '@/components/fornecedor/FormFornecedor';
+import { FornecedorForm } from '@/components/fornecedor/FornecedorForm'';
 import { FornecedorDetalhe } from '@/components/fornecedor/FornecedorDetalhe';
 import { FornecedorFiltros } from '@/components/fornecedor/FornecedorFiltros';
 import { FornecedorLista } from '@/components/fornecedor/FornecedorLista';
