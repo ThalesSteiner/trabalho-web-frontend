@@ -18,7 +18,7 @@ export function useOpcoesPedidoCompra(){
       fornecedorService.listar({ page: 1, limit: LIMITE }),
     ]).then(([lojas, itens, fornecedores]) =>
         setOpcoes({
-        lojas: lojas.data.map((l) => ({ id: l.id, nome: l.nome })),
+        lojas: lojas.data.map((l) => ({ id: l.id, nome: l.nomeLoja })),
         itens: itens.data.map((i) => ({ id: i.id, nome: i.nome })),
         fornecedores: fornecedores.dados.map((f) => ({ id: f.id, nome: f.razaoSocial })),
         })).catch((falha) => setErro(mensagemDeErro(falha)));
