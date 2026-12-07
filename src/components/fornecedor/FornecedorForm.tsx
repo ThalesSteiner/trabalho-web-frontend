@@ -3,7 +3,7 @@ import {Input} from '@/components/ui/input';
 import {paraSalvarFornecedor} from '@/data/fornecedor/fornecedor.mapper';
 import type {Fornecedor, SalvarFornecedor} from '@/data/fornecedor/fornecedor.types';
 
-interface FonecedorFormProps{
+interface FornecedorFormProps{
   inicial?: Fornecedor;
   enviando: boolean;
   erro: string | null;
