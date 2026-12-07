@@ -20,6 +20,8 @@ import { HistoricoPrecosPage } from '@/pages/HistoricoPrecosPage';
 import { PromocoesPage } from '@/pages/PromocoesPage';
 import { CustosPage } from '@/pages/CustosPage';
 import { CategoriasCustoPage } from '@/pages/CategoriasCustoPage';
+import { FornecedoresPage } from '@/pages/FornecedoresPage';
+import { PedidosCompraPage } from '@/pages/PedidosCompraPage';
 
 export function AppRoutes() {
   return (
@@ -38,6 +40,8 @@ export function AppRoutes() {
             <Route path="catalogo" element={<CatalogoPage />} />
             <Route path="pagamentos" element={<PagamentosPage />} />
             <Route element={<ProtectedRoute perfis={['ADMIN', 'FUNCIONARIO']} />}>
+              <Route path="fornecedores" element={<FornecedoresPage />} />
+              <Route path="pedidos-compra" element={<PedidosCompraPage />} />
               <Route path="notas-fiscais" element={<NotasFiscaisPage />} />
               <Route path="vendas" element={<VendasPage />} />
               <Route path="precos" element={<PrecosPage />} />
