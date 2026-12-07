@@ -1,6 +1,6 @@
 import { api } from '@/lib/api/api';
 import type { Paginacao } from '@/data/comum/paginacao.types';
-import type { FiltrosFornecedor, PaginaFornecedores } from '@/data/fornecedor/fornecedor.types';
+import type { FiltrosFornecedor, Fornecedor, PaginaFornecedores, SalvarFornecedor } from '@/data/fornecedor/fornecedor.types';
 
 const rota = '/fornecedores'; //ou é isso ou fornecedor, só pra caso der erro
 
