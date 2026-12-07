@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { mensagemDeErro } from '@/lib/api/erro';
 import { fornecedorService } from '@/services/fornecedor/fornecedor.service';
-import type { FiltrosFornecedor, PaginaFornecedores } from '@/data/fornecedor/fornecedor.types';
-const limite = 5;
+import type { FiltrosFornecedor, PaginaFornecedores, SalvarFornecedor } from '@/data/fornecedor/fornecedor.types';
+const LIMITE = 5;
 
 export function useFornecedores(){
   const [filtros, setFiltros] = useState<FiltrosFornecedor>({});
@@ -63,6 +63,4 @@ export function useFornecedores(){
   function limparErroAcao(){
     setErroAcao(null);
   }
-
-  return { aplicarFiltros, fornecedores, mudarPagina, carregando, erro,salvar, excluir, salvando, erroAcao, limparErroAcao};
 }
