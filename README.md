@@ -36,3 +36,40 @@ A aplicação é organizada em páginas, componentes, hooks e services, separand
 - `data/` — Tipos e mapeamentos dos dados recebidos da API para a interface.
 - `lib/api/` — Instância do Axios, configuração da baseURL, envio do token e tratamento do status `401`.
 - `hooks/`, `contexts/`, `layouts/` e `routes/` — Lógica reutilizável, estado global, layout e controle de acesso.
+
+## Funcionalidades do Sistema
+
+- *Dashboard e relatórios:* visualização de indicadores e consultas de estoque.
+- *Usuários, lojas e itens:* gerenciamento dos cadastros e consulta ao catálogo.
+- *Fornecedores e pedidos de compra:* gerenciamento dos fornecedores e das compras de mercadorias.
+- *Estoque:* consulta de movimentações, quantidades e lotes.
+- *Preços e promoções:* gerenciamento de preços, histórico de valores e campanhas promocionais.
+- *Vendas, pagamentos e notas fiscais:* gerenciamento e consulta dos registros comerciais.
+- *Custos e categorias de custo:* gerenciamento de despesas, classificação e consultas financeiras.
+
+## Autenticação, Perfis e Permissões
+
+- *Autenticação JWT:* gerenciamento da sessão pelo AuthProvider e envio do token por interceptador do Axios.
+- *Proteção de rotas:* uso do componente ProtectedRoute para controlar o acesso às páginas.
+- *Controle por perfil:* restrição de páginas conforme o perfil do usuário autenticado e adaptação das opções do menu lateral.
+- *Sessão inválida:* tratamento do status 401, com remoção do token e redirecionamento para o login, exceto nas requisições de login.
+
+## Tecnologias Utilizadas
+
+- *React & TypeScript* — Componentes e desenvolvimento da interface.
+- *Vite* — Ambiente de desenvolvimento e build.
+- *React Router* — Navegação e proteção de rotas.
+- *Axios* — Comunicação com a API REST.
+- *Tailwind CSS e shadcn/ui* — Estilização e componentes de interface.
+- *Lucide React* — Ícones.
+- *date-fns e React DayPicker* — Manipulação e seleção de datas.
+- *Oxlint e Prettier* — Análise estática e padronização do código.
+- *Vercel* — Publicação da aplicação ([Frontend](https://trabalho-web-frontend-gamma.vercel.app/)).
+
+## Integrantes do Grupo
+
+- Daniel da Costa Carvalho
+- Isabela Rezende
+- Iuri Sajnin
+- Pedro Favato
+- Thales Steiner
