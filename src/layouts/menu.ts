@@ -22,4 +22,6 @@ export const itensMenu: ItemMenu[] = [
   { rota: '/promocoes', rotulo: 'Promoções', perfis: ['ADMIN'] },
   { rota: '/custos', rotulo: 'Custos', perfis: ['ADMIN'] },
   { rota: '/categorias-custo', rotulo: 'Categorias de custo', perfis: ['ADMIN'] },
+  { rota: '/fornecedores', rotulo: 'Fornecedores', perfis: ['ADMIN', 'FUNCIONARIO'] },
+  { rota: '/pedidos-compra', rotulo: 'Pedidos de compra', perfis: ['ADMIN', 'FUNCIONARIO'] }
 ];
