@@ -10,6 +10,6 @@ export const pedidoCompraService = {
   buscarPorId: async (id: number) => (await api.get<PedidoCompra>(rota + '/' + id)).data,
   criar: async (dados: CriarPedidoCompra) => (await api.post<PedidoCompra>(rota, dados)).data,
   atualizar: async (id: number, dados: EditarPedidoCompra) =>
-    (await api.patch<PedidoCompra>(rota + '/' + id, dados)).data,
+    (await api.put<PedidoCompra>(rota + '/' + id, dados)).data,
   excluir: async (id: number) => { await api.delete(rota + '/' + id); },
 };
