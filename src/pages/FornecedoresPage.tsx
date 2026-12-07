@@ -55,7 +55,7 @@ export function FornecedoresPage(){
       {aviso && <p role="status" className="text-sm">{aviso}</p>}
       {!acao && erroAcao && <p role="alert" className="text-sm text-destructive">{erroAcao}</p>}
       {(acao?.tipo === 'criar' || acao?.tipo === 'editar') && (
-        <FormFornecedor key={acao.tipo === 'editar' ? acao.fornecedor.id : 'novo'}
+        <FornecedorForm key={acao.tipo === 'editar' ? acao.fornecedor.id : 'novo'}
           inicial={acao.tipo === 'editar' ? acao.fornecedor : undefined}
           enviando={salvando} erro={erroAcao} onSalvar={aoSalvar} onCancelar={() => abrir(null)} />
       )}
