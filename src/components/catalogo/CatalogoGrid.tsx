@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/button';
-import { NavegacaoPagina } from '@/components/comum/navegacaopagina';
+import { NavegacaoPagina } from '@/components/comum/NavegacaoPagina';
 import type { CardItem } from '@/data/catalogo/catalogo.mapper';
 import { ItemCard } from './ItemCard';
 
